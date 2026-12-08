@@ -806,11 +806,6 @@ function About({ language, onSeeAll }: { language: Language; onSeeAll: () => voi
             </li>
           </ul>
         </div>
-        <p className="phd-notice">
-          {language === "zh"
-            ? "🔍 正在寻找 2027 年秋季入学的 PhD 机会。"
-            : "🔍 Seeking PhD opportunities for Fall 2027 admission."}
-        </p>
       </section>
 
       <section className="content-section">

@@ -84,12 +84,12 @@ test("shows three research interests with descriptions and bilingual copy", asyn
   assert.match(page, /递归自我改进/);
 });
 
-test("shows the Fall 2027 PhD notice", async () => {
+test("omits the Fall 2027 PhD notice in both languages", async () => {
   const html = await readFile(new URL("index.html", outputRoot), "utf8");
   const page = await readFile(new URL("app/page.tsx", projectRoot), "utf8");
 
-  assert.match(html, /class="phd-notice">🔍 Seeking PhD opportunities for Fall 2027 admission\./);
-  assert.match(page, /🔍 正在寻找 2027 年秋季入学的 PhD 机会。/);
+  assert.doesNotMatch(html, /Seeking PhD opportunities for Fall 2027 admission/);
+  assert.doesNotMatch(page, /正在寻找 2027 年秋季入学的 PhD 机会/);
 });
 
 test("includes ACL ARR in the English and Chinese reviewer entries", async () => {
